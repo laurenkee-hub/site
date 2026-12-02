@@ -116,13 +116,13 @@
   link: "https://www.zeffy.com/en-US/ticketing/the-story-luck-show-sunday-feb-8th"
 
 - date: "2026-12-14"
-  time: "Time TBD"
+  time: "7:00 PM"
   type: storytelling
   genre: comedy
   title: "The Garden Comedy Show"
-  link: "https://www.instagram.com/thegarden_chi/"
-  link_text: "Follow for updates"
-  note: "Tickets coming soon"
+  venue: "EZ Inn"
+  link: "https://www.eventbrite.com/e/the-garden-chi-comedy-showcase-tickets-2005286178942"
+  note: "Donation based"
 
 - date: "2027-02-27"
   time: "9:00 PM"
