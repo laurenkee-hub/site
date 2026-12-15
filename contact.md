@@ -43,7 +43,7 @@ permalink: /contact/
         3. Replace YOUR_FORM_ID below with that ID.
         Until you do this, the form will not actually send anywhere.
       -->
-      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <form action="https://formspree.io/f/xkjbbdnk" method="POST">
         <div class="form-field">
           <label for="name">Name</label>
           <input type="text" id="name" name="name" required>

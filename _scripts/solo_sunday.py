@@ -1,6 +1,7 @@
 """
-Reads https://www.solosunday.com/upcoming-shows.html and writes the next
-upcoming show to _data/solo_sunday.yml. Runs automatically on GitHub every
+Reads https://www.solosunday.com/upcoming-shows.html and writes every
+upcoming show to _data/solo_sunday.yml (the soonest one also at the top
+level, for the "Next at Solo Sunday" feature on the homepage). Runs automatically on GitHub every
 morning (see .github/workflows/build.yml). If anything goes wrong, it leaves
 the existing _data/solo_sunday.yml alone, so the site never breaks.
 Standard library only.
@@ -131,14 +132,24 @@ def main():
     if not upcoming:
         print("No dated upcoming Solo Sunday show found; leaving existing data alone.")
         return 1
-    nxt = sorted(upcoming, key=lambda s: s["date"])[0]
+    upcoming = sorted(upcoming, key=lambda s: s["date"])
+    nxt = upcoming[0]
+    keys = ["title", "by", "date", "time", "image", "link", "blurb"]
     with open(OUT, "w", encoding="utf-8") as f:
         f.write("# Written automatically from solosunday.com each morning.\n")
         f.write("# You can edit it by hand too; the next automatic run will replace it.\n")
-        for k in ["title", "by", "date", "time", "image", "link", "blurb"]:
+        f.write("# Top-level fields = the next show. 'upcoming' = every upcoming show.\n")
+        for k in keys:
             if nxt.get(k):
                 f.write(f"{k}: {json.dumps(nxt[k], ensure_ascii=False)}\n")
-    print("Next Solo Sunday show:", nxt["title"], nxt["date"])
+        f.write("upcoming:\n")
+        for show in upcoming:
+            first = True
+            for k in keys:
+                if show.get(k):
+                    f.write(("  - " if first else "    ") + f"{k}: {json.dumps(show[k], ensure_ascii=False)}\n")
+                    first = False
+    print("Upcoming Solo Sunday shows:", ", ".join(f'{x["title"]} ({x["date"]})' for x in upcoming))
     return 0
 
 

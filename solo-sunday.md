@@ -17,7 +17,11 @@ permalink: /solo-sunday/
 
 <section class="section section--paper">
   <div class="wrap">
-    {% include solo-sunday-next.html blurb=true %}
+    <div class="section-head">
+      <p class="eyebrow">Upcoming Shows</p>
+      <h2 class="mt-0">Catch a Show</h2>
+    </div>
+    {% include solo-sunday-list.html %}
   </div>
 </section>
 

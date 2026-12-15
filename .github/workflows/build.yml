@@ -1,0 +1,38 @@
+# Every morning, checks solosunday.com for upcoming shows and updates
+# _data/solo_sunday.yml. If anything changed, it saves the change and asks
+# GitHub Pages to rebuild the site so the new shows appear.
+name: Update Solo Sunday shows
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # about 5-6am Chicago time, every day
+  workflow_dispatch:         # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read solosunday.com
+        run: python _scripts/solo_sunday.py
+      - name: Save changes and rebuild the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "No changes. Requesting a rebuild anyway so past shows drop off."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add _data/solo_sunday.yml
+            git commit -m "Update Solo Sunday shows"
+            git push
+          fi
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Could not request a Pages build."
