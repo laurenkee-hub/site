@@ -140,6 +140,46 @@ p { margin: 0 0 1.2em; }
   border-bottom-color: var(--accent);
 }
 
+/* Dropdown (e.g. Dealbreaker: The Show / The Film / Peas) */
+.program-nav .has-sub { position: relative; }
+.subnav-toggle {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 0 0 4px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+.subnav-toggle:hover,
+.subnav-toggle.is-current {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.subnav-caret { font-size: 0.7em; margin-left: 2px; }
+.subnav {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  position: absolute;
+  top: calc(100% + 10px);
+  left: -16px;
+  min-width: 170px;
+  background: var(--bg-2);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: var(--radius);
+  z-index: 60;
+}
+/* invisible bridge so the menu doesn't close in the gap */
+.subnav::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.subnav a { display: block; padding: 8px 16px; border-bottom: 0; }
+.has-sub:hover > .subnav,
+.has-sub:focus-within > .subnav,
+.has-sub.is-open > .subnav { display: block; }
+
 .nav-toggle {
   display: none;
   background: none;
@@ -167,6 +207,12 @@ p { margin: 0 0 1.2em; }
   .program-nav.is-open { display: flex; }
   .program-nav a { display: block; padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--text) 6%, transparent); }
   .nav-toggle { display: inline-block; }
+  /* On phones, show the Dealbreaker pages as an indented list */
+  .subnav-toggle { display: block; width: 100%; text-align: left; padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--text) 6%, transparent); pointer-events: none; }
+  .subnav-caret { display: none; }
+  .subnav { display: block; position: static; border: 0; background: none; padding: 0 0 0 16px; min-width: 0; }
+  .subnav::before { display: none; }
+  .subnav a { padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--text) 6%, transparent); }
 }
 
 /* =========================================================
@@ -553,3 +599,17 @@ p { margin: 0 0 1.2em; }
 .section--paper .btn:hover,
 .section--paper .btn--solid { color: var(--bg); }
 .ss-feature .hero-actions { justify-content: flex-start; margin-top: 16px; }
+
+/* =========================================================
+   FILM CREDITS
+   ========================================================= */
+.credits { margin: 0 0 40px; display: grid; gap: 18px; }
+.credits div { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 6px 24px; }
+.credits dt { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-2); padding-top: 4px; }
+.credits dd { margin: 0; color: var(--text-on-surface); }
+.credits-heading { margin: 0 0 16px; color: var(--text-on-surface); }
+.credits-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px 32px; }
+.credits-list li { display: flex; flex-direction: column; color: var(--text-on-surface); }
+.credits-list span { font-size: 0.9rem; color: var(--text-on-surface-dim); }
+.credits-copy { margin-top: 40px; font-size: 0.85rem; color: var(--text-on-surface-dim); }
+@media (max-width: 760px) { .credits div { grid-template-columns: 1fr; } }

@@ -9,6 +9,26 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // --- Dropdown menus (click/tap to open, click elsewhere or Esc to close) ---
+  document.querySelectorAll(".has-sub").forEach(function (item) {
+    var btn = item.querySelector(".subnav-toggle");
+    if (!btn) return;
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var isOpen = item.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+  });
+  function closeSubnavs() {
+    document.querySelectorAll(".has-sub.is-open").forEach(function (item) {
+      item.classList.remove("is-open");
+      var btn = item.querySelector(".subnav-toggle");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    });
+  }
+  document.addEventListener("click", closeSubnavs);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSubnavs(); });
+
   // --- Shows: move past dates out of "Upcoming" automatically ---
   // A show stays "upcoming" through the end of its date, then moves.
   var now = new Date();
