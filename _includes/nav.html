@@ -1,5 +1,5 @@
 <a class="skip-link" href="#main">Skip to content</a>
-{% assign dealbreaker_urls = "/dealbreaker/,/dealbreaker/film/,/peas/" | split: "," %}
+{% assign dealbreaker_urls = "/dealbreaker/,/thisismydealbreaker/,/peas/" | split: "," %}
 <header class="site-header">
   <div class="site-header__inner">
     <a class="site-brand" href="{{ '/' | relative_url }}">{{ site.author }}</a>
@@ -13,7 +13,7 @@
           <button class="subnav-toggle{% if dealbreaker_urls contains page.url %} is-current{% endif %}" aria-expanded="false" aria-controls="subnav-dealbreaker">Dealbreaker <span class="subnav-caret" aria-hidden="true">&#9662;</span></button>
           <ul class="subnav" id="subnav-dealbreaker">
             <li><a href="{{ '/dealbreaker/' | relative_url }}" {% if page.url == '/dealbreaker/' %}aria-current="page"{% endif %}>One-Woman Show</a></li>
-            <li><a href="{{ '/dealbreaker/film/' | relative_url }}" {% if page.url == '/dealbreaker/film/' %}aria-current="page"{% endif %}>Documentary</a></li>
+            <li><a href="{{ '/thisismydealbreaker/' | relative_url }}" {% if page.url == '/thisismydealbreaker/' %}aria-current="page"{% endif %}>Documentary</a></li>
             <li><a href="{{ '/peas/' | relative_url }}" {% if page.url == '/peas/' %}aria-current="page"{% endif %}>Peas</a></li>
           </ul>
         </li>

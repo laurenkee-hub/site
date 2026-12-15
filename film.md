@@ -1,6 +1,6 @@
 ---
 title: This is My Dealbreaker
-permalink: /dealbreaker/film/
+permalink: /thisismydealbreaker/
 description: "After a bad breakup and years of staying silent about having herpes, Lauren decides to do the opposite: tell her story on stage, and invite others to do the same."
 ---
 
