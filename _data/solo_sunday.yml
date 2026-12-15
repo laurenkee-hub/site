@@ -1,19 +1,14 @@
 # Written automatically from solosunday.com each morning.
 # You can edit it by hand too; the next automatic run will replace it.
 # Top-level fields = the next show. 'upcoming' = every upcoming show.
-title: "To Impart: An Art Comedy Show"
-by: "Jon Ksiazek"
-date: "2027-03-07"
-time: "3:00 PM"
-link: "https://laurenkee.ticketspice.com/to-impart-an-art-comedy-show"
+title: "The Curse of Floor Four"
+by: "Becca Nix Tham"
+date: "2027-04-04"
+link: "https://laurenkee.ticketspice.com/the-curse-of-floor-four"
+blurb: "In the quaint Chicago neighborhood of Buena Park, Becca quickly learns she lives in a cursed apartment. Is it because it's on the fourth floor, and in Chinese superstition this means bad luck? Come along on the 16-month journey packed into one hilarious hour of so many horrible encounters you can only laugh."
 upcoming:
-  - title: "To Impart: An Art Comedy Show"
-    by: "Jon Ksiazek"
-    date: "2027-03-07"
-    time: "3:00 PM"
-    link: "https://laurenkee.ticketspice.com/to-impart-an-art-comedy-show"
   - title: "The Curse of Floor Four"
     by: "Becca Nix Tham"
     date: "2027-04-04"
-    time: "3:00 PM"
     link: "https://laurenkee.ticketspice.com/the-curse-of-floor-four"
+    blurb: "In the quaint Chicago neighborhood of Buena Park, Becca quickly learns she lives in a cursed apartment. Is it because it's on the fourth floor, and in Chinese superstition this means bad luck? Come along on the 16-month journey packed into one hilarious hour of so many horrible encounters you can only laugh."
