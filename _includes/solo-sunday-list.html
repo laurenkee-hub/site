@@ -1,0 +1,17 @@
+{% comment %} Every upcoming Solo Sunday show, from _data/solo_sunday.yml (updated automatically each morning from solosunday.com). {% endcomment %}
+{% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign ss_count = 0 %}
+<div class="ticket-grid">
+{% for s in site.data.solo_sunday.upcoming %}
+  {% if s.date < today %}{% continue %}{% endif %}
+  {% assign ss_count = ss_count | plus: 1 %}
+  {% capture label %}{{ s.date | date: "%a, %b %-d, %Y" }}{% endcapture %}
+  {% capture meta %}by {{ s.by }}{% if s.time %} &middot; {{ s.time }}{% endif %}{% endcapture %}
+  {% assign desc = s.blurb | truncate: 220 %}
+  {% include ticket.html date=s.date label=label title=s.title meta=meta desc=desc link=s.link link_text="Tickets" stub="Solo Sunday" genre="solo show" %}
+{% endfor %}
+</div>
+{% if ss_count == 0 %}
+<p>New shows are announced on SoloSunday.com.</p>
+{% endif %}
+<p><a class="btn btn--solid" href="https://www.solosunday.com/upcoming-shows.html">All upcoming shows on SoloSunday.com</a></p>

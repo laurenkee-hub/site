@@ -1,9 +1,19 @@
 # Written automatically from solosunday.com each morning.
 # You can edit it by hand too; the next automatic run will replace it.
-title: "Break Up With Me!"
-by: "Michael Oakes"
-date: "2026-12-06"
+# Top-level fields = the next show. 'upcoming' = every upcoming show.
+title: "To Impart: An Art Comedy Show"
+by: "Jon Ksiazek"
+date: "2027-03-07"
 time: "3:00 PM"
-image: "https://www.solosunday.com/uploads/1/2/4/2/12421393/published/michael-oakes.jpeg"
-link: "https://laurenkee.ticketspice.com/break-up-with-me"
-blurb: "Michael’s dating advice show has been canceled! Oh no! And with his final episode, he’d like to do one “simple” thing. Define love. Over the course of this 60 minute show, Michael and the audience will form a polycule and figure out how to define the undefinable word and maybe find some solace in what to do when it ends (or answer if it can end at all??)."
+link: "https://laurenkee.ticketspice.com/to-impart-an-art-comedy-show"
+upcoming:
+  - title: "To Impart: An Art Comedy Show"
+    by: "Jon Ksiazek"
+    date: "2027-03-07"
+    time: "3:00 PM"
+    link: "https://laurenkee.ticketspice.com/to-impart-an-art-comedy-show"
+  - title: "The Curse of Floor Four"
+    by: "Becca Nix Tham"
+    date: "2027-04-04"
+    time: "3:00 PM"
+    link: "https://laurenkee.ticketspice.com/the-curse-of-floor-four"
