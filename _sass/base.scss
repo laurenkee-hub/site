@@ -613,3 +613,42 @@ p { margin: 0 0 1.2em; }
 .credits-list span { font-size: 0.9rem; color: var(--text-on-surface-dim); }
 .credits-copy { margin-top: 40px; font-size: 0.85rem; color: var(--text-on-surface-dim); }
 @media (max-width: 760px) { .credits div { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   MENU AS SEPARATE BUTTONS
+   ========================================================= */
+.program-nav { gap: 8px; align-items: center; }
+.program-nav > li > a,
+.program-nav .subnav-toggle {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+  color: var(--text-dim);
+  line-height: 1.2;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.program-nav > li > a:hover,
+.program-nav .subnav-toggle:hover {
+  background: color-mix(in srgb, var(--accent) 15%, var(--bg));
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.program-nav > li > a[aria-current="page"],
+.program-nav .subnav-toggle.is-current {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+.subnav { top: calc(100% + 8px); left: 0; }
+.subnav::before { top: -10px; height: 10px; }
+
+@media (max-width: 760px) {
+  .program-nav { align-items: stretch; gap: 8px; padding: 12px 28px 18px; }
+  .program-nav > li > a,
+  .program-nav .subnav-toggle { display: block; width: 100%; text-align: left; padding: 10px 16px; border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+  .program-nav .subnav-toggle.is-current { border-bottom-color: var(--accent); }
+  .subnav { padding: 4px 0 0 16px; }
+  .subnav a { padding: 8px 0; border-bottom: 0; }
+}
