@@ -26,7 +26,7 @@ TIME_RE = re.compile(r"(\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?)", re.I)
 
 class Flattener(HTMLParser):
     """Turns the page into a list of lines; each line remembers images and links seen."""
-    BREAKS = {"br", "p", "div", "td", "tr", "h1", "h2", "h3", "h4", "li", "table"}
+    BREAKS = {"br", "p", "div", "td", "tr", "h1", "h2", "h3", "h4", "li", "table", "strong"}
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -35,6 +35,8 @@ class Flattener(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "table":
+            self.items.append(("table",))
         if tag in self.BREAKS:
             self.items.append(("br",))
         if tag == "img" and a.get("src"):
@@ -55,22 +57,33 @@ class Flattener(HTMLParser):
         self.items.append(("text", data))
 
 
-def lines_from(items):
-    lines, cur = [], {"text": "", "imgs": [], "links": []}
+def segments_from(items):
+    """Splits the page into blocks, one per <table> (each show is its own table),
+    and each block into lines."""
+    segs, lines, cur = [], [], {"text": "", "imgs": [], "links": []}
+
+    def end_line():
+        nonlocal cur
+        cur["text"] = re.sub(r"\s+", " ", cur["text"].replace("\u200b", "")).strip()
+        lines.append(cur)
+        cur = {"text": "", "imgs": [], "links": []}
+
     for it in items:
-        if it[0] == "br":
-            lines.append(cur)
-            cur = {"text": "", "imgs": [], "links": []}
+        if it[0] == "table":
+            end_line()
+            segs.append(lines)
+            lines = []
+        elif it[0] == "br":
+            end_line()
         elif it[0] == "text":
             cur["text"] += it[1]
         elif it[0] == "img":
             cur["imgs"].append(it[1])
         elif it[0] == "link":
             cur["links"].append((it[1], it[2]))
-    lines.append(cur)
-    for l in lines:
-        l["text"] = re.sub(r"\s+", " ", l["text"].replace("\u200b", "")).strip()
-    return lines
+    end_line()
+    segs.append(lines)
+    return segs
 
 
 def absolute(src):
@@ -81,38 +94,37 @@ def absolute(src):
     return src
 
 
-def find_shows(lines):
-    starts = [i for i, l in enumerate(lines) if re.match(r"^by\s+\S", l["text"], re.I)]
+BY_RE = re.compile(r"(?:^|\s)By\s+(?=\S)")
+
+
+def find_shows(segs):
     shows = []
-    for n, i in enumerate(starts):
-        t = i - 1
-        while t >= 0 and not lines[t]["text"]:
-            t -= 1
-        if t < 0:
+    for seg in segs:
+        texts = [l for l in seg if l["text"]]
+        by_i = next((k for k, l in enumerate(texts[:8]) if BY_RE.search(l["text"])), None)
+        if by_i is None:
             continue
-        seg_start = max(t - 6, starts[n - 1] + 1 if n else 0)
-        seg_end = starts[n + 1] - 1 if n + 1 < len(starts) else len(lines)
-        seg = lines[seg_start:seg_end]
-        details = lines[i + 1:i + 6]
+        by_line = texts[by_i]["text"]
+        m = BY_RE.search(by_line)
+        title = " ".join([l["text"] for l in texts[:by_i]] + [by_line[:m.start()].strip()]).strip()
+        by = by_line[m.end():].strip()
         date = time = None
-        for l in details:
-            m = DATE_RE.search(l["text"])
-            if m and not date:
-                date = dt.date(int(m.group(3)), MONTHS[m.group(1).lower()], int(m.group(2)))
+        for l in texts[by_i:by_i + 6]:
+            dm = DATE_RE.search(l["text"])
+            if dm and not date:
+                date = dt.date(int(dm.group(3)), MONTHS[dm.group(1).lower()], int(dm.group(2)))
             tm = TIME_RE.search(l["text"])
             if tm and not time:
                 time = tm.group(1).upper().replace(".", "").replace("  ", " ")
-        imgs = [absolute(s) for l in seg for s in l["imgs"] if "/uploads/" in s]
-        link = next((h for l in lines[i:seg_end] for h, txt in l["links"] if "ticket" in txt.lower()), None)
-        blurb = ""
-        for l in lines[i + 1:seg_end]:
-            if len(l["text"]) > 80:
-                blurb = l["text"]
-                break
+        if not title or not date:
+            continue
+        imgs = [absolute(src) for l in seg for src in l["imgs"] if "/uploads/" in src]
+        link = next((h for l in seg for h, txt in l["links"] if "ticket" in txt.lower()), None)
+        blurb = next((l["text"] for l in texts[by_i + 1:] if len(l["text"]) > 80), "")
         shows.append({
-            "title": lines[t]["text"].strip("*! ").strip() + ("!" if lines[t]["text"].rstrip().endswith("!") else ""),
-            "by": re.sub(r"^by\s+", "", lines[i]["text"], flags=re.I).strip(),
-            "date": date.isoformat() if date else None,
+            "title": title,
+            "by": by,
+            "date": date.isoformat(),
             "time": time,
             "image": imgs[0] if imgs else None,
             "link": absolute(link) if link else None,
@@ -126,7 +138,7 @@ def main():
     page = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
     p = Flattener()
     p.feed(page)
-    shows = find_shows(lines_from(p.items))
+    shows = find_shows(segments_from(p.items))
     today = dt.date.today().isoformat()
     upcoming = [s for s in shows if s["date"] and s["date"] >= today]
     if not upcoming:
