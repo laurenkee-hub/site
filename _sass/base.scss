@@ -652,3 +652,16 @@ p { margin: 0 0 1.2em; }
   .subnav { padding: 4px 0 0 16px; }
   .subnav a { padding: 8px 0; border-bottom: 0; }
 }
+/* Center menu text vertically inside each button */
+.program-nav > li > a,
+.program-nav .subnav-toggle {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 1px 14px 0;
+  line-height: 1;
+}
+@media (max-width: 760px) {
+  .program-nav > li > a,
+  .program-nav .subnav-toggle { display: flex; height: 40px; padding: 1px 16px 0; }
+}
