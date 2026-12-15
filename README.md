@@ -147,6 +147,7 @@ you form submissions — no server needed):
   `assets/css/style.scss` under `:root`.
 
 Any push to `main` automatically rebuilds and redeploys the live site —
+
 no separate publish step needed.
 
 
