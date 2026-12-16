@@ -18,11 +18,11 @@ permalink: /workshops/
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px;">
       <div>
         <h3 class="mt-0">Storytelling workshops</h3>
-        <p>Hands-on sessions that help people find a true story from their own life, shape it, and tell it out loud. Designed for your group, whether that's students, artists, or a community organization.</p>
+        <p>Interactive sessions that help people brainstorm story ideas, learn the elements of a strong story, and get feedback in a welcoming and warm environment. Designed for students, adults, community organizations, corporate/nonprofit teams, or any other group.</p>
       </div>
       <div>
         <h3 class="mt-0">Solo show script reviews</h3>
-        <p>Feedback on your solo show script from someone who has written and performed one. We'll look at structure, stakes, and what your story is really about.</p>
+        <p>Feedback on your solo show script from someone who has written and performed one. Designed for solo show artists seeking another pair of eyes on their script.</p>
       </div>
     </div>
     <div class="hero-actions">
