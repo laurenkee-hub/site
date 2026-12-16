@@ -45,6 +45,14 @@ permalink: /workshops/
         <p class="eyebrow">October 2026</p>
         <h3 class="mt-0">How to Make a Solo Show Workshop</h3>
         <p>Produced by Asian American Arts Chicago (AAAC) x CIRCA-Pintig.</p>
+        <p>Participants learned how to:</p>
+        <ul>
+          <li>Come up with a solo show idea</li>
+          <li>Write the script</li>
+          <li>Get the show directed</li>
+          <li>Perform it</li>
+          <li>Get it produced</li>
+        </ul>
       </div>
     </div>
 
@@ -54,6 +62,12 @@ permalink: /workshops/
         <p class="eyebrow">July 2025</p>
         <h3 class="mt-0">Storytelling Workshop at The Art Center</h3>
         <p>Co-led with Louis Greenwald at The Art Center in Highland Park.</p>
+        <p>Participants learned how to:</p>
+        <ul>
+          <li>Find meaningful memories that could become stories</li>
+          <li>Tell a story that connects with people emotionally</li>
+          <li>Try out different ways to structure a story</li>
+        </ul>
       </div>
     </div>
 
@@ -63,6 +77,12 @@ permalink: /workshops/
         <p class="eyebrow">2023</p>
         <h3 class="mt-0">Braven Accelerator "Tell Your Story" Workshops</h3>
         <p>Co-designed and facilitated these workshops for first-generation college students.</p>
+        <p>Participants learned how to:</p>
+        <ul>
+          <li>Structure a personal story</li>
+          <li>Show their authentic self through storytelling</li>
+          <li>Position themselves in a job search</li>
+        </ul>
       </div>
     </div>
   </div>
