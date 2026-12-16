@@ -7,27 +7,14 @@ permalink: /contact/
   <div class="wrap">
     <p class="eyebrow">Contact</p>
     <h1>Let's talk</h1>
-    <p class="tagline">Booking Dealbreaker, hiring a workshop, or just saying hello — this goes straight to {{ site.author }}.</p>
+    <p class="tagline">Booking a performance or workshop, or just saying hello? This goes straight to {{ site.author }}.</p>
   </div>
 </section>
 <div class="bulb-strip" aria-hidden="true"></div>
 
 <section class="section">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Direct</p>
-      <h2 class="mt-0">Reach out directly</h2>
-      <p>Prefer email? Write to lauren.kee22 @ gmail . com.</p>
-      <p>For time-sensitive bookings, include your preferred dates, venue or organization, and audience size in your first message — it speeds things up.</p>
-
-      <h3>Follow along</h3>
-      <ul>
-        {% if site.social.instagram and site.social.instagram != "" %}<li><a href="{{ site.social.instagram }}">Instagram</a></li>{% endif %}
-        {% if site.social.youtube and site.social.youtube != "" %}<li><a href="{{ site.social.youtube }}">Video / performance clips</a></li>{% endif %}
-      </ul>
-    </div>
-
-    <div>
+  <div class="wrap">
+    <div style="max-width: 62ch;">
       <p class="eyebrow">Message</p>
       <h2 class="mt-0">Send a message</h2>
 
@@ -54,12 +41,12 @@ permalink: /contact/
         </div>
         <div class="form-field">
           <label for="reason">What's this about?</label>
-          <select id="reason" name="reason">
-            <option>Booking Dealbreaker</option>
-            <option>Hiring a workshop</option>
-            <option>Partnership / presenting</option>
-            <option>Press / media</option>
-            <option>Something else</option>
+          <select id="reason" name="reason" required>
+            <option value="" disabled selected>Choose one</option>
+            <option>Booking a performance (Dealbreaker, short story, comedy)</option>
+            <option>Booking a storytelling workshop</option>
+            <option>Press/media</option>
+            <option>Something else!</option>
           </select>
         </div>
         <div class="form-field">
