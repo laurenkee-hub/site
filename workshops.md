@@ -1,16 +1,11 @@
 ---
-title: Workshops
+title: Workshops & Facilitation
 permalink: /workshops/
 ---
 
 <section class="hero" style="padding: 70px 0 50px;">
   <div class="wrap">
-    <p class="eyebrow">Workshops &amp; Facilitation</p>
-    <h1>Find your story. Shape it. Say it out loud.</h1>
-    <p class="tagline">Hands-on sessions for writers, teams, students, and anyone with a story they haven't told yet.</p>
-    <div class="hero-actions">
-      <a class="btn btn--solid" href="{{ '/contact/' | relative_url }}">Book a workshop</a>
-    </div>
+    <h1>Workshops &amp; Facilitation</h1>
   </div>
 </section>
 <div class="bulb-strip" aria-hidden="true"></div>
@@ -18,39 +13,20 @@ permalink: /workshops/
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Formats</p>
-      <h2>Session types</h2>
-      <p>Every workshop is adaptable for the room — replace the details below with your real formats, lengths, and group sizes.</p>
+      <h2 class="mt-0">Offerings</h2>
     </div>
-
-    <div class="ticket-grid">
-      {% include ticket.html
-        label="Workshop"
-        title="Story Spine Intensive"
-        meta="90 min &middot; groups of 6–20"
-        desc="A fast, structured session on finding the true shape of a personal story — from raw memory to a tellable arc."
-        stub="Session A" %}
-
-      {% include ticket.html
-        label="Workshop"
-        title="From Page to Stage"
-        meta="Half-day &middot; groups of 6–15"
-        desc="For writers who want to perform their own work: voice, pacing, and standing in front of an audience without a script in hand."
-        stub="Session B" %}
-
-      {% include ticket.html
-        label="Workshop"
-        title="Team Storytelling"
-        meta="60–120 min &middot; corporate &amp; org teams"
-        desc="A practical session for teams who need to tell better stories about their work — in pitches, reviews, or town halls."
-        stub="Session C" %}
-
-      {% include ticket.html
-        label="1:1 Coaching"
-        title="Private Story Coaching"
-        meta="60 min sessions &middot; in-person or remote"
-        desc="One-on-one development for a specific piece — a wedding toast, a eulogy, a personal essay, a solo show of your own."
-        stub="1:1" %}
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px;">
+      <div>
+        <h3 class="mt-0">Storytelling workshops</h3>
+        <p>Hands-on sessions that help people find a true story from their own life, shape it, and tell it out loud. Designed for your group, whether that's students, artists, or a community organization.</p>
+      </div>
+      <div>
+        <h3 class="mt-0">Solo show script reviews</h3>
+        <p>Feedback on your solo show script from someone who has written and performed one. We'll look at structure, stakes, and what your story is really about.</p>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn--solid" href="{{ '/contact/' | relative_url }}">Get in touch</a>
     </div>
   </div>
 </section>
@@ -60,25 +36,34 @@ permalink: /workshops/
 <section class="section section--paper">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Who It's For</p>
-      <h2>Past workshop partners</h2>
-      <p>Replace with real logos, names, or a short list: universities, storytelling nonprofits, companies, festivals, libraries.</p>
+      <h2 class="mt-0">Past Events</h2>
     </div>
-    <ul class="narrow">
-      <li>Organization name — replace</li>
-      <li>Organization name — replace</li>
-      <li>Organization name — replace</li>
-    </ul>
-  </div>
-</section>
 
-<hr class="tear tear--paper">
+    <div class="split split--flip" style="margin-bottom: 60px;">
+      <img src="{{ '/assets/images/workshop-aaac-panel.jpg' | relative_url }}" alt="Lauren Kee and four other panelists on stools in front of a curtain, applauding" style="width:100%; height:auto; display:block; border-radius: var(--radius);">
+      <div>
+        <p class="eyebrow">October 2026</p>
+        <h3 class="mt-0">How to Make a Solo Show Workshop</h3>
+        <p>Produced by Asian American Arts Chicago (AAAC) x CIRCA-Pintig.</p>
+      </div>
+    </div>
 
-<section class="section center">
-  <div class="wrap">
-    <p class="eyebrow">Bring This To Your Group</p>
-    <h2>Let's build a session together</h2>
-    <p class="narrow" style="margin-left:auto; margin-right:auto;">Tell me about your group — size, goals, and timing — and I'll help pick or design the right format.</p>
-    <a class="btn btn--solid" href="{{ '/contact/' | relative_url }}">Inquire about a workshop</a>
+    <div class="split split--flip" style="margin-bottom: 60px;">
+      <img src="{{ '/assets/images/workshop-art-center.jpg' | relative_url }}" alt="The Art Center building in Highland Park with a red-leafed tree out front" style="width:100%; height:auto; display:block; border-radius: var(--radius);">
+      <div>
+        <p class="eyebrow">July 2025</p>
+        <h3 class="mt-0">Storytelling Workshop at The Art Center</h3>
+        <p>Co-led with Louis Greenwald at The Art Center in Highland Park.</p>
+      </div>
+    </div>
+
+    <div class="split split--flip">
+      <img src="{{ '/assets/images/workshop-braven.jpg' | relative_url }}" alt="A student speaking into a microphone in front of a row of other students" style="width:100%; height:auto; display:block; border-radius: var(--radius);">
+      <div>
+        <p class="eyebrow">2023</p>
+        <h3 class="mt-0">Braven Accelerator "Tell Your Story" Workshops</h3>
+        <p>Co-designed and facilitated these workshops for first-generation college students.</p>
+      </div>
+    </div>
   </div>
 </section>

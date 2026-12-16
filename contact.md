@@ -45,6 +45,7 @@ permalink: /contact/
             <option value="" disabled selected>Choose one</option>
             <option>Booking a performance (Dealbreaker, short story, comedy)</option>
             <option>Booking a storytelling workshop</option>
+            <option>Solo show script review</option>
             <option>Press/media</option>
             <option>Something else!</option>
           </select>
